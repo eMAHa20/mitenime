@@ -1,0 +1,123 @@
+#animreviewkelompok3 {
+    min-height: 100svh;
+    width: 100%;
+    margin-inline: auto;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    display: grid;
+    place-items: center;
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+#containeranimreview {
+    display: flex;
+    gap: 20px;
+    width: 80%;
+    min-height: 80svh;
+    margin: auto;
+}
+
+#review_form,
+#review_list {
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    color: white;
+    border: 1px solid white;
+    text-align: center;
+    border-radius: 4px;
+}
+
+.form_inputan {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 80%;
+    margin-inline: auto;    
+}
+
+.form_inputan input,
+.form_inputan select,
+.form_inputan textarea {
+    width: 100%;
+    padding: 10px;
+    border-radius: 5px;
+    border: none;
+    outline: none;
+}
+
+/* button */
+
+.submitreview2514010067 {
+    padding: 10px;
+    border-radius: 5px;
+    border: none;
+    outline: none;
+    background-color: green;
+    color: rgb(255, 255, 255);
+    cursor: pointer;
+}
+
+.clear2514010067 {
+    padding: 10px;
+    border-radius: 5px;
+    border: none;
+    outline: none;
+    background-color: red;
+    color: white;
+    cursor: pointer;
+    max-width: 40%;
+}
+
+/* background */
+#animreviewkelompok3::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+
+    background-image: url("../assets/formbg.jpg");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+
+    filter: blur(4px) brightness(20%);
+    transform: scale(1.03);
+}
+
+#animreviewkelompok3::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    background: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 1) 0%,
+        rgba(0, 0, 0, 0) 25%,
+        rgba(0, 0, 0, 0) 75%,
+        rgba(0, 0, 0, 1) 100%
+    );
+
+    pointer-events: none;
+}
+
+/* output */
+
+
+#output2514010067 {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.listreview2514010067 {
+    background-color: var(--glass-bg);
+    border: 1px solid white;
+    border-radius: 5px;
+    padding: 15px;
+    text-align: left;
+}

@@ -7,6 +7,13 @@ $(document).ready(function(){
 $(document).ready(function(){
     $("#contactkelompok3").load("contact.php");
 })
+
+$(document).ready(function(){
+    $("#navanimreview").click(function(){
+        $("#animreviewkelompok3").load("animreview.php");
+    });
+})
+
 </script>
 
 <?php
@@ -68,6 +75,10 @@ if ($searchQuery !== '') { //nampung text yang di ketik user
             <a href="#galnimkelompok3" class="nav-iconkelompok3">
                 <img src="src/assets/icon.webp">
                 <span class="tipskelompok3">Gallery</span>
+            </a>
+            <a class="nav-iconkelompok3" id="navanimreview">
+                <img src="src/assets/review.webp">
+                <span class="tipskelompok3">Anime Review</span>
             </a>
         </nav>
     </header>
@@ -151,6 +162,9 @@ if ($searchQuery !== '') { //nampung text yang di ketik user
                     <img src="src/assets/gallery/comdi.webp" alt="Anime Image 1" height="300px">
                 </div>
             </div>
+        </section>
+        <section id="animreviewkelompok3">
+            <!-- section untuk load inputan -->
         </section>
         <?php
         if ($nim === '067') {
