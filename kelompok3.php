@@ -1,19 +1,78 @@
 <script type="text/javascript" src="jquery-4.1.0.min.js"></script>
 
 <script>
-$(document).ready(function(){
+$(document).ready(function() {
     $("#aboutkelompok3").load("about.php");
 })
-$(document).ready(function(){
+$(document).ready(function() {
     $("#contactkelompok3").load("contact.php");
 })
 
-$(document).ready(function(){
-    $("#navanimreview").click(function(){
+$(document).ready(function() {
+    $("#navanimreview").click(function() {
         $("#animreviewkelompok3").load("animreview.php");
     });
 })
 
+$(document).ready(function() {
+    function toggleProfile097() {
+        var profile097 = $("#profile097");
+
+        if (profile097.is(":visible")) {
+            profile097.empty().hide();
+            return;
+        }
+
+        profile097.show().load("097.php", function(response097, status097, request097) {
+            if (status097 === "error") {
+                console.error("Profil 097 gagal dimuat:", request097.statusText);
+                profile097.text("Profil tidak dapat dimuat.").addClass("profileError097");
+            }
+        });
+    }
+    $("#profileTrigger097").on("click", toggleProfile097);
+    $("#profileTrigger097").on("keydown", function(
+        event097) {
+        if (event097.key === "Enter" || event097.key === " ") {
+            event097.preventDefault();
+            toggleProfile097();
+        }
+    });
+});
+
+$(document).ready(function() {
+    function toggleProfile069() {
+        var profile069 = $("#profile069");
+
+        if (profile069.is(":visible")) {
+            profile069.empty().hide();
+            return;
+        }
+
+        profile069.show().load("069.php", function(response069, status069, request069) {
+            if (status069 === "error") {
+                console.error("Profil 069 gagal dimuat:", request069.statusText);
+                profile069.text("Profil tidak dapat dimuat.").addClass("profileError069");
+            } else {
+                document.getElementById("homekelompok3").scrollIntoView({
+                    behavior: "smooth"
+                });
+            }
+        });
+    }
+
+    $(document).on("click", ".profileTrigger069", toggleProfile069);
+    $(document).on("keydown", ".profileTrigger069", function(event069) {
+        if (event069.key === "Enter" || event069.key === " ") {
+            event069.preventDefault();
+            toggleProfile069();
+        }
+    });
+
+    $(document).on("click", ".closeprofile069", function() {
+        $("#profile069").empty().hide();
+    });
+});
 </script>
 
 <?php
@@ -55,7 +114,8 @@ if ($searchQuery !== '') { //nampung text yang di ketik user
 <body style="background-color: var(--bg);">
     <section class="container-sm"
         style="display: flex; align-items: center; justify-content: center; gap: 10px; position: sticky; top: 0; background-color: var(--glass-bg); z-index: 1;">
-        <img src="src/assets/icon.webp" height="50px">
+        <img id="profileTrigger097" src="src/assets/icon.webp" height="50px" role="button" tabindex="0"
+            aria-label="Buka profil 097" style="cursor: pointer;">
         <h3 style="color: var(--text);">MITENIME</h3>
     </section>
     <header>
@@ -97,51 +157,12 @@ if ($searchQuery !== '') { //nampung text yang di ketik user
             <p class="subtextkelompok3">Explore the anime everyone's talking about. Find exciting stories,
                 legendary
                 battles, and unforgettable adventures.</p>
+            <div id="profile097" style="display: none;" aria-live="polite"></div>
+            <div id="profile069" style="display: none;" aria-live="polite"></div>
         </section>
         <section id="aboutkelompok3">
-            <!-- <h1>ABOUT MITENIME</h1>
-            <p class="listparagraphkelompok3 pkelompok3">1. Welcome to MITENIME</p>
-            <p class="paragraphkelompok3 pkelompok3">Welcome to MITENIME, a place for anime lovers to discover
-                stories,
-                explore fascinating worlds, and find their next favorite series. Whether you are a longtime
-                anime
-                enthusiast or a newcomer, MITENIME is here to make your journey through the world of anime
-                simple,
-                enjoyable, and unforgettable.</p>
-            <p class="listparagraphkelompok3 pkelompok3">2. Anime Beyond Animation</p>
-            <p class="paragraphkelompok3 pkelompok3">Anime is more than just animation. It is a powerful way to
-                tell
-                stories, express emotions, and inspire imagination. From breathtaking battles and mysterious
-                fantasy
-                worlds to heartwarming friendships and quiet moments of everyday life, every anime offers a
-                unique
-                experience that can leave a lasting impression.</p>
-            <p class="listparagraphkelompok3 pkelompok3">3. Discover Something New</p>
-            <p class="paragraphkelompok3 pkelompok3">There is always something new waiting to be discovered.
-                Explore
-                different genres, revisit familiar favorites, and uncover hidden gems you might have missed.
-                Whether you
-                enjoy thrilling adventures, emotional dramas, lighthearted comedy, or romantic stories, MITENIME
-                helps
-                you discover anime that matches your interests.</p>
-            <p class="listparagraphkelompok3 pkelompok3">4. Your Story, Your World</p>
-            <p class="paragraphkelompok3 pkelompok3">Every viewer has a different taste in storytelling, and
-                every story
-                has something special to offer. At MITENIME, we believe that finding the right anime is more
-                than
-                choosing what to watch; it is about discovering characters, worlds, and experiences that
-                resonate with
-                you. Find your story. Explore your world. Discover anime with MITENIME.</p> -->
         </section>
         <section id="contactkelompok3">
-            <!-- <h1>CONTACT MITENIME</h1>
-            <img src="src/assets/dc.webp" class="dciconkelompok3">
-            <p class="paragraphcontactkelompok3 pkelompok3">Have a question, suggestion, or just want to share
-                your
-                thoughts about anime? We'd love to hear from you. Whether you have feedback about our website,
-                recommendations for anime titles, or ideas to make MITENIME better, feel free to reach out.
-                Every
-                message helps us create a better experience for anime fans.</p> -->
         </section>
         <section id="galnimkelompok3" class="container border p-md-5 p-2">
             <h2 style="color: var(--text);">Explore Our Anime Collection</h2>

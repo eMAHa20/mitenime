@@ -1,121 +1,172 @@
-.panelmahasiswa097 {
+#profile097 {
     position: absolute;
-    top: 50%;
-    left: 40px;
-    transform: translateY(-50%);
-    width: 300px;
-    max-width: calc(100% - 80px);
-    padding: 24px;
+    inset: 0;
+    z-index: 2;
+    display: grid;
+    place-items: center;
     box-sizing: border-box;
+    padding: 24px;
+    overflow-y: auto;
+    background: rgba(0, 0, 0, 0.88);
+    color: var(--text);
+}
 
+.containerprofile097 {
+    display: flex;
+    align-items: stretch;
+    gap: 20px;
+    width: min(950px, 100%);
+    margin: auto;
+    text-align: left;
+}
+
+.panelmahasiswa097,
+.outputpanel097 {
+    box-sizing: border-box;
+    width: 50%;
+    padding: 24px;
     background: var(--glass-bg);
     border: 1px solid var(--border);
     border-radius: 16px;
-
-    color: var(--text);
-    text-align: left;
-    z-index: 10;
 }
 
-.panelmahasiswa097 h2 {
+.headerprofil097 {
+    display: flex;
+    align-items: center;
+    gap: 16px;
     margin-bottom: 20px;
+}
+
+.avatar097 {
+    width: 72px;
+    height: 72px;
+    flex: 0 0 72px;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.headerprofil097 h2,
+.outputpanel097 h2 {
+    margin: 0 0 8px;
     font-size: 22px;
 }
 
-.panelmahasiswa097 form {
+.headerprofil097 p {
+    margin: 0;
+    color: var(--glass-text);
+}
+
+.formprofile097 {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 10px;
 }
 
-.panelmahasiswa097 label {
+.formprofile097 label {
+    color: var(--text);
     font-size: 14px;
-    color: var(--text);
 }
 
-.panelmahasiswa097 input {
-    width: 100%;
-    height: 40px;
-    padding: 0 12px;
+.formprofile097 input,
+.formprofile097 textarea,
+.formprofile097 select {
     box-sizing: border-box;
-
+    width: 100%;
+    min-height: 40px;
+    padding: 10px 12px;
     color: var(--text);
-    background: var(--glass-bg);
+    background: var(--border-active-bg);
     border: 1px solid var(--border);
     border-radius: 8px;
     outline: none;
 }
 
-.panelmahasiswa097 input:focus {
-    border-color: var(--border-active);
+.formprofile097 textarea {
+    resize: vertical;
+}
+
+.formprofile097 select option {
+    color: var(--text);
     background: var(--border-active-bg);
+}
+
+.formprofile097 input:focus,
+.formprofile097 textarea:focus,
+.formprofile097 select:focus {
+    border-color: var(--border-active);
     box-shadow: var(--border-box);
 }
 
-.panelmahasiswa097 button {
-    padding: 10px;
+.submit097,
+.clear097,
+.closeprofile097 {
+    padding: 10px 14px;
+    color: var(--text);
+    background: var(--border-active-bg);
     border: 1px solid var(--border);
     border-radius: 8px;
-    background: var(--border-active-bg);
-    color: var(--text);
     cursor: pointer;
     transition: background 0.2s ease;
 }
 
-.panelmahasiswa097 button:hover {
-    background: var(--glass-bg);
+.submit097 {
+    margin-top: 6px;
+}
+
+.submit097:hover,
+.clear097:hover,
+.closeprofile097:hover {
+    background: var(--glass-bg-active);
+}
+
+.outputpanel097 {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
 }
 
 .hasilmahasiswa097 {
-    margin-top: 20px;
     padding: 16px;
-
+    overflow-wrap: anywhere;
     background: var(--glass-bg-active);
     border: 1px solid var(--border);
     border-radius: 12px;
-
-    overflow-wrap: anywhere;
-    animation: hasilMasuk 0.3s ease;
 }
 
 .hasilmahasiswa097 h3 {
-    color: var(--text);
-    font-size: 15px;
-    margin-bottom: 12px;
+    margin: 0 0 12px;
+    font-size: 17px;
 }
 
 .hasilmahasiswa097 p {
+    margin: 0 0 8px;
     color: var(--glass-text);
-    font-size: 13px;
-    line-height: 1.8;
+    line-height: 1.6;
 }
 
-@keyframes hasilMasuk {
-    from {
-        opacity: 0;
-        transform: translateY(8px);
-    }
+.hasilmahasiswa097 p:last-child {
+    margin-bottom: 0;
+}
 
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+.profileError097 {
+    color: var(--text);
+    text-align: center;
 }
 
 @media (max-width: 768px) {
-    .panelmahasiswa097 {
-        position: relative;
-        top: auto;
-        left: auto;
-        transform: none;
-
-        width: min(300px, calc(100% - 32px));
-        max-width: none;
-        margin: 20px auto;
+    #profile097 {
+        align-items: start;
+        padding: 16px;
     }
-}
 
-.bulat097 {
-    height: 200px;
-    width: 200px;
+    .containerprofile097 {
+        flex-direction: column;
+        width: min(520px, 100%);
+    }
+
+    .panelmahasiswa097,
+    .outputpanel097 {
+        width: 100%;
+        padding: 18px;
+    }
 }
